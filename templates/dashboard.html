@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>🎛️ Admin Dashboard</h2>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link active" data-page="dashboard">📊 Dashboard</a>
+                <a href="#" class="nav-link" data-page="config">⚙️ Configuration</a>
+                <a href="#" class="nav-link" data-page="analytics">📈 Analytics</a>
+                <a href="#" class="nav-link" data-page="posts">📋 Scheduled Posts</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">🚪 Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="page-header">
+                <h1>📊 Dashboard Overview</h1>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-content">
+                        <h3 id="pending-count">0</h3>
+                        <p>Pending Posts</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3 id="today-count">0</h3>
+                        <p>Posts Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 id="week-count">0</h3>
+                        <p>Posts This Week</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 id="today-total">0</h3>
+                        <p>Total Today</p>
+                    </div>
+                </div>
+            </div>
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-btn" onclick="loadPage('config')">
+                        <span class="action-icon">⚙️</span>
+                        <span class="action-text">Configure Servers</span>
+                    </button>
+                    <button class="action-btn" onclick="loadPage('analytics')">
+                        <span class="action-icon">📈</span>
+                        <span class="action-text">View Analytics</span>
+                    </button>
+                    <button class="action-btn" onclick="loadPage('posts')">
+                        <span class="action-icon">📋</span>
+                        <span class="action-text">Scheduled Posts</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Page -->
+        <div id="config-page" class="page">
+            <div class="page-header">
+                <h1>⚙️ Server Configuration</h1>
+            </div>
+            <div class="server-tabs">
+                {% for server_name in server_names %}
+                <button class="tab-btn" onclick="loadServerConfig({{ loop.index }})">
+                    {{ server_name }}
+                </button>
+                {% endfor %}
+            </div>
+            <div id="config-content" class="config-content">
+                <p class="placeholder-text">Select a server to configure</p>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="analytics-page" class="page">
+            <div class="page-header">
+                <h1>📈 Analytics Report</h1>
+                <div class="date-selector">
+                    <input type="date" id="analytics-date" onchange="loadAnalytics()">
+                    <button class="btn btn-primary" onclick="loadAnalytics()">Load</button>
+                </div>
+            </div>
+            <div id="analytics-content" class="analytics-content">
+                <div class="loading">Loading analytics...</div>
+            </div>
+        </div>
+
+        <!-- Scheduled Posts Page -->
+        <div id="posts-page" class="page">
+            <div class="page-header">
+                <h1>📋 Scheduled Posts</h1>
+                <button class="btn btn-primary" onclick="loadPosts()">Refresh</button>
+            </div>
+            <div id="posts-content" class="posts-content">
+                <div class="loading">Loading posts...</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification" class="notification"></div>
+    
+    <script>
+        const SERVER_NAMES = {{ server_names|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Telegram Bot Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🎛️ Admin Dashboard</h1>
+                <p>Telegram Feedback Scheduling Bot</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="telegram_id">Telegram Admin ID</label>
+                    <input 
+                        type="number" 
+                        id="telegram_id" 
+                        name="telegram_id" 
+                        placeholder="Enter your Telegram User ID"
+                        required
+                        autofocus
+                    >
+                    <small>Get your ID from @userinfobot on Telegram</small>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>
